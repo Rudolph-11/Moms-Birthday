@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas & New Year, Nick! 🎄🎁</title>
+  <style>
+    :root {
+      --bg-dark: #08121a;
+      --bg-pine: #132e2a;
+      --card-bg: #11212f;
+      --xmas-red: #e63946;
+      --xmas-green: #2a9d8f;
+      --xmas-gold: #ffd166;
+      --nitro-pink: #ff73fa;
+      --nitro-purple: #5865f2;
+      --text-main: #ffffff;
+      --text-muted: #d0dbe5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--bg-pine) 0%, #0d1b2a 55%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    canvas#snow-confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Section 1: Intro screen */
+    .intro-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-box {
+      max-width: 540px;
+      background: rgba(17, 33, 47, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .intro-icon {
+      font-size: 46px;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .intro-text {
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .handle {
+      color: var(--xmas-gold);
+      font-weight: 700;
+    }
+
+    .scroll-btn {
+      margin-top: 34px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--xmas-gold);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    .scroll-btn span.arrow {
+      font-size: 24px;
+    }
+
+    /* Section 2: Christmas Postcard */
+    .card-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 70px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .postcard {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(165deg, #152838 0%, #0f1d2a 100%);
+      border-radius: 26px;
+      padding: 40px 32px;
+      position: relative;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(230, 57, 70, 0.18),
+        inset 0 0 0 2px rgba(255, 209, 102, 0.3);
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.8s ease;
+    }
+
+    .postcard.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Festive corner stamp & lights */
+    .postcard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed rgba(255, 209, 102, 0.3);
+    }
+
+    .festive-tag {
+      background: linear-gradient(90deg, var(--xmas-red), #b5179e);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .stamp {
+      width: 54px;
+      height: 62px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px dashed var(--xmas-gold);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transform: rotate(5deg);
+    }
+
+    .stamp small {
+      font-size: 9px;
+      color: var(--xmas-gold);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .message-body {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .message-body p {
+      margin-bottom: 16px;
+    }
+
+    .greeting {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--xmas-gold);
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .gift-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--xmas-red), var(--nitro-purple), var(--nitro-pink));
+      box-shadow: 0 10px 26px rgba(230, 57, 70, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 14px 32px rgba(255, 209, 102, 0.38);
+    }
+
+    .footer-decor {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: #8fa3b5;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .postcard {
+        padding: 30px 22px;
+      }
+      .intro-text {
+        font-size: 17px;
+      }
+      .message-body {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-confetti"></canvas>
+
+  <!-- Part 1: Intro -->
+  <section class="intro-section">
+    <div class="intro-box">
+      <div class="intro-icon">🎄✨</div>
+      <p class="intro-text">
+        "before we start, the website is made by me <span class="handle">@DJ-RD-LED</span> and some animations by Gemini because I'm still learning"
+      </p>
+    </div>
+
+    <a href="#christmas-card" class="scroll-btn">
+      <span>Scroll down for your card</span>
+      <span class="arrow">↓</span>
+    </a>
+  </section>
+
+  <!-- Part 2: Christmas Postcard -->
+  <section id="christmas-card" class="card-section">
+    <div class="postcard" id="postcard">
+      <div class="postcard-header">
+        <span class="festive-tag">🎄 Christmas & New Year</span>
+        <div class="stamp">
+          🎁
+          <small>2026</small>
+        </div>
+      </div>
+
+      <div class="message-body">
+        <p class="greeting">Hi Nick,</p>
+        <p>
+          So Christmas and New Year is coming so I though since you have been a nice friend, why not giving you a present for this year! ^^
+        </p>
+        <p>
+          In the button below is a gift by me and I want to thank you for being my friend even tho we didn't really speak to each-other. Merry Christmas and New Year Nick! ^^
+        </p>
+        <p class="signature">— @DJ-RD-LED ❄️</p>
+      </div>
+
+      <a
+        href="https://discord.com/billing/promotions/6spZFMFZMpZYuuFf2a2vzkaR"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gift-btn"
+        onclick="burstConfetti()"
+      >
+        🎁 Open Your Christmas Gift
+      </a>
+
+      <div class="footer-decor">
+        ❄️ Wishing you Happy Holidays & a Great New Year! ❄️
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Reveal postcard smoothly when scrolling down
+    const postcard = document.getElementById("postcard");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            postcard.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(postcard);
+
+    // Snowfall + festive confetti burst on button click
+    const canvas = document.getElementById("snow-confetti");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let particles = Array.from({ length: 80 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 4 + 2,
+      color: "#ffffff",
+      speedY: Math.random() * 1.4 + 0.6,
+      speedX: Math.random() * 0.8 - 0.4,
+      rotation: Math.random() * 360,
+      isConfetti: false
+    }));
+
+    function burstConfetti() {
+      const colors = ["#e63946", "#ffd166", "#2a9d8f", "#ff73fa", "#00e5ff", "#ffffff"];
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -120,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2,
+          speedX: Math.random() * 3 - 1.5,
+          rotation: Math.random() * 360,
+          isConfetti: true
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+        p.rotation += p.isConfetti ? 4 : 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.isConfetti) {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          if (p.isConfetti) {
+            particles.splice(i, 1);
+          } else {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
